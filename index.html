@@ -2416,7 +2416,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const accountProfile = document.getElementById("site-account-profile");
     const accountPlayerName = document.getElementById("site-account-player-name");
     const accountPlayerUUID = document.getElementById("site-account-player-uuid");
-    const accountLogout = document.getElementById("site-account-logout");
     const accountPlayerHead = document.getElementById("site-account-player-head");
     const views = {
         login: document.getElementById("account-view-login"),
@@ -2626,18 +2625,6 @@ document.addEventListener("DOMContentLoaded", function () {
         } finally { setBusy(form, false); }
     });
 
-    accountLogout.addEventListener("click", async () => {
-        accountLogout.disabled = true;
-        try {
-            await apiRequest("/api/account/logout", {});
-            accountButton.textContent = "👤 Hesabım";
-            showView("login");
-            setStatus("Oturum kapatıldı.");
-        } catch (error) {
-            setStatus(error.message);
-        } finally { accountLogout.disabled = false; }
-    });
-
     loadSiteAccount();
     if (new URLSearchParams(window.location.search).get("account") === "login") {
         openAccountModal();
@@ -2743,7 +2730,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     <strong class="account-detail-value" id="site-account-player-uuid"></strong>
                 </div>
             </div>
-            <button type="button" id="site-account-logout">Oturumu Kapat</button>
         </div>
     </div>
 </div>
