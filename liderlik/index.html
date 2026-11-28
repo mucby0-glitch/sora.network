@@ -1932,7 +1932,6 @@ setInterval(checkServer, 60000);
     const accountProfile = document.getElementById("site-account-profile");
     const accountPlayerName = document.getElementById("site-account-player-name");
     const accountPlayerUUID = document.getElementById("site-account-player-uuid");
-    const accountLogout = document.getElementById("site-account-logout");
     const accountPlayerHead = document.getElementById("site-account-player-head");
     const views = {
         login: document.getElementById("account-view-login"),
@@ -2142,18 +2141,6 @@ setInterval(checkServer, 60000);
         } finally { setBusy(form, false); }
     });
 
-    accountLogout.addEventListener("click", async () => {
-        accountLogout.disabled = true;
-        try {
-            await apiRequest("/api/account/logout", {});
-            accountButton.textContent = "👤 Hesabım";
-            showView("login");
-            setStatus("Oturum kapatıldı.");
-        } catch (error) {
-            setStatus(error.message);
-        } finally { accountLogout.disabled = false; }
-    });
-
     loadSiteAccount();
 });
 
@@ -2239,7 +2226,6 @@ setInterval(checkServer, 60000);
             <p>E-posta: <strong id="site-account-email"></strong></p>
             <p>Minecraft UUID: <strong id="site-account-player-uuid"></strong></p>
             <p>Hesap durumu: <strong>Doğrulanmış</strong></p>
-            <button type="button" id="site-account-logout">Oturumu Kapat</button>
         </div>
     </div>
 </div>
