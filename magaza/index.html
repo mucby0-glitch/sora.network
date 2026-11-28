@@ -2024,7 +2024,7 @@ setInterval(checkServer, 60000);
         try {
             const account = await apiRequest("/api/account/me");
             if (account.authenticated) {
-                window.location.href = "/profil/";
+                window.location.href = "/hesap/";
                 return;
             }
         } catch (error) {
